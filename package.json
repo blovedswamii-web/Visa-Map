@@ -1,0 +1,49 @@
+{
+  "name": "visa-map",
+  "version": "0.1.0",
+  "description": "Map of where you can travel with your passports, visas and residence permits.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "sync-data": "node scripts/sync-passport-data.mjs",
+    "review-rules": "node scripts/review-rules.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blovedswamii-web/visa-map.git"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/blovedswamii-web/visa-map/issues"
+  },
+  "homepage": "https://github.com/blovedswamii-web/visa-map#readme",
+  "dependencies": {
+    "d3-geo": "^3.1.2",
+    "d3-selection": "^3.0.1",
+    "d3-zoom": "^3.0.1",
+    "i18n-iso-countries": "^7.14.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/d3-selection": "^3.0.13",
+    "@types/d3-zoom": "^3.0.9",
+    "@types/geojson": "^7946.0.16",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/topojson-client": "^3.1.5",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-window": "^7.4.1"
+  },
+  "private": true,
+  "type": "module"
+}

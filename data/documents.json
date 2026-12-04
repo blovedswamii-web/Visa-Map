@@ -1,0 +1,17 @@
+{
+  "$comment": "Documents a traveller can hold. 'implies' means: holding this document also counts as holding the listed documents. 'residenceIn' lists the countries that can issue it (used to mark your country of residence).",
+  "documents": [
+    { "id": "schengen-rp", "label": "Schengen residence permit (temporary, e.g. student or work)", "group": "Europe", "residenceIn": "SCHENGEN" },
+    { "id": "schengen-rp-permanent", "label": "Schengen permanent residence / EU long-term resident", "group": "Europe", "residenceIn": "SCHENGEN", "implies": ["schengen-rp"] },
+    { "id": "schengen-visa-multi", "label": "Schengen visa (multiple entry)", "group": "Europe" },
+    { "id": "uk-visa", "label": "UK visa (visitor or other)", "group": "Europe" },
+    { "id": "uk-rp", "label": "UK residence permit (BRP / eVisa status)", "group": "Europe", "residenceIn": ["GB"] },
+    { "id": "ie-visa", "label": "Ireland visa", "group": "Europe" },
+    { "id": "us-visa", "label": "US visa (e.g. B1/B2, multiple entry)", "group": "Americas" },
+    { "id": "us-green-card", "label": "US green card (permanent resident)", "group": "Americas", "residenceIn": ["US"] },
+    { "id": "ca-visa", "label": "Canada visa", "group": "Americas" },
+    { "id": "ca-pr", "label": "Canada permanent resident card", "group": "Americas", "residenceIn": ["CA"] },
+    { "id": "jp-visa", "label": "Japan visa", "group": "Asia-Pacific" },
+    { "id": "au-visa", "label": "Australia visa", "group": "Asia-Pacific" }
+  ]
+}

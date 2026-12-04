@@ -1,0 +1,266 @@
+{
+  "$comment": "Rules that give easier entry because you hold another country's visa or residence permit. 'passports': 'any' or a list of passport codes the rule is for. 'destinations' can contain region names from regions.json. A rule only helps; it never makes your result worse. See README for the format.",
+  "rules": [
+    {
+      "id": "schengen-area-residence-permit",
+      "destinations": ["SCHENGEN"],
+      "passports": "any",
+      "requiresAnyOf": [{ "doc": "schengen-rp" }],
+      "grants": { "status": "visa-free", "days": 90 },
+      "conditions": [
+        "Up to 90 days in any 180-day period, counted across all Schengen countries together.",
+        "Carry your passport and your residence permit. The permit must be valid when you enter.",
+        "Visiting only: it does not give the right to work or study in another Schengen country."
+      ],
+      "confidence": "official",
+      "sources": [
+        { "title": "European Commission: Schengen area", "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/schengen-area_en" }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "id": "schengen-area-visa",
+      "destinations": ["SCHENGEN"],
+      "passports": "any",
+      "requiresAnyOf": [{ "doc": "schengen-visa-multi" }],
+      "grants": { "status": "visa-free", "days": 90 },
+      "label": "Covered by your Schengen visa",
+      "conditions": [
+        "Only within the dates and number of days printed on your visa (maximum 90 days in any 180 days)."
+      ],
+      "confidence": "official",
+      "sources": [
+        { "title": "European Commission: Schengen visa", "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en" }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "id": "schengen-microstates",
+      "destinations": ["SCHENGEN_MICROSTATES"],
+      "passports": "any",
+      "requiresAnyOf": [{ "doc": "schengen-rp" }, { "doc": "schengen-visa-multi" }],
+      "grants": { "status": "visa-free", "days": 90 },
+      "conditions": [
+        "Monaco, San Marino and Vatican City have open borders with the Schengen area. You enter through France or Italy.",
+        "The Schengen 90/180-day rule applies."
+      ],
+      "confidence": "reported",
+      "sources": [
+        { "title": "European Commission: Schengen area", "url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/schengen-area_en" }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "id": "andorra-via-schengen",
+      "destinations": ["AD"],
+      "passports": "any",
+      "requiresAnyOf": [{ "doc": "schengen-rp" }, { "doc": "schengen-visa-multi" }],
+      "grants": { "status": "visa-free", "days": 90 },
+      "conditions": [
+        "Andorra has no visa of its own. You can only reach it through France or Spain.",
+        "Because you leave and re-enter the Schengen area, a Schengen visa must be multiple-entry."
+      ],
+      "confidence": "reported",
+      "sources": [
+        { "title": "Wikipedia: Visa policy of Andorra", "url": "https://en.wikipedia.org/wiki/Visa_policy_of_Andorra" }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "id": "cyprus-schengen-documents",
+      "destinations": ["CY"],
+      "passports": "any",
+      "requiresAnyOf": [{ "doc": "schengen-rp" }, { "doc": "schengen-visa-multi" }],
+      "grants": { "status": "visa-free", "days": 90 },
+      "conditions": [
+        "Cyprus is in the EU but not yet in Schengen. It accepts valid Schengen residence permits and double- or multiple-entry Schengen visas.",
+        "Your stay cannot be longer than the validity of the Schengen document. 90 days in any 180 days."
+      ],
+      "confidence": "reported",
+      "sources": [
+        { "title": "Cyprus Ministry of Foreign Affairs: visa information", "url": "https://mfa.gov.cy/visa-information.html" }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "id": "montenegro-third-country-documents",
+      "destinations": ["ME"],
+      "passports": "any",
+      "requiresAnyOf": [
+        { "doc": "schengen-rp" }, { "doc": "schengen-visa-multi" },
+        { "doc": "us-visa" }, { "doc": "us-green-card" },
+        { "doc": "uk-visa" }, { "doc": "uk-rp" }, { "doc": "ie-visa" }
+      ],
+      "grants": { "status": "visa-free", "days": 30 },
+      "conditions": [
+        "Up to 30 days, and not longer than the validity of your visa or permit.",
+        "Montenegro has been aligning its visa policy with the EU. Check before travel."
+      ],
+      "confidence": "official",
+      "sources": [
+        { "title": "Government of Montenegro: Embassy in China (visa information)", "url": "https://www.gov.me/en/diplomatic-missions/embassies-and-consulates-of-montenegro/china" }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "id": "moldova-eu-us-documents",
+      "destinations": ["MD"],
+      "passports": "any",
+      "requiresAnyOf": [
+        { "doc": "schengen-rp" }, { "doc": "schengen-visa-multi" },
+        { "doc": "us-visa" }, { "doc": "us-green-card" }
+      ],
+      "grants": { "status": "visa-free", "days": 90 },
+      "conditions": [
+        "Up to 90 days in any 180 days.",
+        "Your visa or permit must be valid on the day you enter. Transit visas do not count."
+      ],
+      "confidence": "official",
+      "sources": [
+        { "title": "Moldova Ministry of Foreign Affairs: visa-free entry for holders of EU/US documents", "url": "https://www.mfa.gov.md/en/node/346" }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "id": "georgia-third-country-documents",
+      "destinations": ["GE"],
+      "passports": "any",
+      "requiresAnyOf": [
+        { "doc": "schengen-rp" }, { "doc": "schengen-visa-multi" },
+        { "doc": "us-visa" }, { "doc": "us-green-card" },
+        { "doc": "uk-visa" }, { "doc": "uk-rp" }
+      ],
+      "grants": { "status": "visa-free", "days": 90 },
+      "conditions": [
+        "Up to 90 days in any 180 days (Government Ordinance No. 256).",
+        "Some sources say a visa must be multiple-entry and already used at least once. Bring proof (entry stamps).",
+        "Since 1 January 2026 all visitors need travel health insurance (at least 30,000 GEL cover)."
+      ],
+      "confidence": "reported",
+      "sources": [
+        { "title": "Georgia consular portal (list of eligible documents)", "url": "https://www.geoconsul.gov.ge/" },
+        { "title": "In Your Pocket: Visas to Georgia", "url": "https://www.inyourpocket.com/Georgia/articles/Visas-to-Georgia" }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "id": "mexico-third-country-documents",
+      "destinations": ["MX"],
+      "passports": "any",
+      "requiresAnyOf": [
+        { "doc": "us-visa" }, { "doc": "us-green-card" },
+        { "doc": "uk-visa" }, { "doc": "jp-visa" },
+        { "doc": "schengen-visa-multi" }, { "doc": "schengen-rp-permanent" },
+        { "doc": "ca-pr" }
+      ],
+      "grants": { "status": "visa-free", "days": 180 },
+      "conditions": [
+        "Your US, UK, Japan or Schengen visa must be valid (multiple-entry) on the day you enter Mexico.",
+        "A temporary Schengen permit (for example a student permit) does NOT count. Only permanent residence counts.",
+        "The immigration officer decides how many days you get (maximum 180)."
+      ],
+      "confidence": "official",
+      "sources": [
+        { "title": "Consulate of Mexico in Guangzhou: using visas and residence permits of other countries", "url": "https://consulmex.sre.gob.mx/guangzhou/index.php/avisos/659-visas-y-permisos-de-residencia-de-otros-paises-para-entrar-a-mexico" },
+        { "title": "Consulate of Mexico in Guangzhou: who does not need a Mexican visa", "url": "https://consulmex.sre.gob.mx/guangzhou/index.php/servicios-consulares/visas" }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "id": "peru-cn-third-country-documents",
+      "destinations": ["PE"],
+      "passports": ["CN"],
+      "requiresAnyOf": [
+        { "doc": "us-visa", "minValidityDays": 183 },
+        { "doc": "schengen-visa-multi", "minValidityDays": 183 },
+        { "doc": "uk-visa", "minValidityDays": 183 },
+        { "doc": "ca-visa", "minValidityDays": 183 },
+        { "doc": "au-visa", "minValidityDays": 183 },
+        { "doc": "us-green-card" }, { "doc": "schengen-rp-permanent" }, { "doc": "ca-pr" }
+      ],
+      "grants": { "status": "visa-free", "days": 180 },
+      "conditions": [
+        "For Chinese citizens travelling for tourism or business.",
+        "The visa must be valid for at least 6 more months when you arrive in Peru.",
+        "Temporary residence permits do not count; permanent residence does.",
+        "Up to 180 days in total within 6 months."
+      ],
+      "confidence": "reported",
+      "sources": [
+        { "title": "BAL: Peru to ease entry for some Chinese travelers", "url": "https://www.bal.com/immigration-news/peru-to-ease-entry-for-some-chinese-travelers/" },
+        { "title": "Andina: visa waiver for Chinese nationals", "url": "https://andina.pe/ingles/noticia-visa-waiver-for-chinese-nationals-to-lure-more-tourists-to-peru-629103.aspx" }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "id": "colombia-cn-us-schengen-visa",
+      "destinations": ["CO"],
+      "passports": ["CN"],
+      "requiresAnyOf": [
+        { "doc": "us-visa", "minValidityDays": 181 },
+        { "doc": "schengen-visa-multi", "minValidityDays": 181 }
+      ],
+      "grants": { "status": "visa-free", "days": 90 },
+      "conditions": [
+        "The US or Schengen visa must be valid for more than 180 days on the day you enter Colombia (May 2026 official list).",
+        "WARNING: a later report says Colombia moved China to the visa-required list. Check with the Colombian Foreign Ministry before you travel."
+      ],
+      "confidence": "uncertain",
+      "sources": [
+        { "title": "Cancillería de Colombia: countries that need a visa (May 2026, PDF)", "url": "https://cancilleria.gov.co/sites/default/files/DOCUMENTOS-2026/Visas/Lista-Paises-exigen-visa-mayo-2026.pdf" },
+        { "title": "Rio Times: Colombia visa requirement for 13 countries", "url": "https://www.riotimesonline.com/colombia-visa-requirement-13-countries/" }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "id": "kosovo-schengen-documents",
+      "destinations": ["XK"],
+      "passports": "any",
+      "requiresAnyOf": [{ "doc": "schengen-rp" }, { "doc": "schengen-visa-multi" }],
+      "grants": { "status": "visa-free", "days": 15 },
+      "conditions": [
+        "Up to 15 days. A Schengen visa must be multiple-entry and valid for the whole stay.",
+        "Some sources say only biometric residence permits count. Check with the Kosovo Ministry of Foreign Affairs."
+      ],
+      "confidence": "reported",
+      "sources": [
+        { "title": "Kosovo Ministry of Foreign Affairs", "url": "https://www.mfa-ks.net/" },
+        { "title": "BN Adventure: visa information for Kosovo, Montenegro and Albania", "url": "https://bnadventure.com/visit-balkans/kosovo-mne-and-al-visa-information/" }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "id": "north-macedonia-schengen-documents",
+      "destinations": ["MK"],
+      "passports": "any",
+      "requiresAnyOf": [{ "doc": "schengen-rp" }, { "doc": "schengen-visa-multi" }],
+      "grants": { "status": "visa-free", "days": 15 },
+      "conditions": [
+        "Up to 15 days. A Schengen visa must be multiple-entry (type C).",
+        "The visa or permit should be valid at least 5 days after you leave North Macedonia."
+      ],
+      "confidence": "reported",
+      "sources": [
+        { "title": "Wikipedia: Visa policy of North Macedonia", "url": "https://en.wikipedia.org/wiki/Visa_policy_of_North_Macedonia" }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "id": "north-macedonia-us-uk-ca-visa-2026",
+      "destinations": ["MK"],
+      "passports": "any",
+      "requiresAnyOf": [{ "doc": "us-visa" }, { "doc": "uk-visa" }, { "doc": "ca-visa" }],
+      "grants": { "status": "visa-free", "days": 15 },
+      "conditions": [
+        "Temporary decision for 2026 (1 January to 31 December 2026). Visa must be multiple-entry.",
+        "Sources conflict on whether this was renewed for 2026. Check with North Macedonia's Foreign Ministry."
+      ],
+      "validUntil": "2026-12-31",
+      "confidence": "uncertain",
+      "sources": [
+        { "title": "Schengen Traveler: travel to North Macedonia", "url": "https://schengentraveler.com/travel-north-macedonia/" }
+      ],
+      "lastChecked": "2026-12-04"
+    }
+  ]
+}

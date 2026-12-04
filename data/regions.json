@@ -1,0 +1,5 @@
+{
+  "$comment": "Country groups used by rules. Schengen members as of December 2026 (Bulgaria and Romania full members since 1 January 2025). Cyprus and Ireland are EU but not Schengen.",
+  "SCHENGEN": ["AT","BE","BG","HR","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","CH"],
+  "SCHENGEN_MICROSTATES": ["MC","SM","VA"]
+}
