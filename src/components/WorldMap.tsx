@@ -13,6 +13,7 @@ import { countryName, featureToAlpha2 } from '../lib/countries';
 interface Props {
   results: Map<string, Result>;
   focus: Category | null;
+  minDays: number;
   selected: string | null;
   onSelect: (code: string) => void;
   onCountries: (codes: string[]) => void;
@@ -20,8 +21,10 @@ interface Props {
 
 type Shape = { code?: string; name: string; d: string };
 const W = 960, H = 500;
+/** Categories where you can go without applying for a visa first. */
+const EASY = new Set<Category>(['own', 'residence', 'visa-free', 'permit', 'voa', 'eta']);
 
-export function WorldMap({ results, focus, selected, onSelect, onCountries }: Props) {
+export function WorldMap({ results, focus, minDays, selected, onSelect, onCountries }: Props) {
   const [shapes, setShapes] = useState<Shape[]>([]);
   const [tip, setTip] = useState<{ x: number; y: number; code?: string; name: string } | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -72,7 +75,9 @@ export function WorldMap({ results, focus, selected, onSelect, onCountries }: Pr
         <g ref={gRef}>
           {shapes.map((s, i) => {
             const cat = s.code ? classes.get(s.code) ?? 'unknown' : 'unknown';
-            const dim = focus && cat !== focus && !(focus === 'own' && cat === 'residence');
+            const r = s.code ? results.get(s.code) : undefined;
+            const tooShort = minDays > 0 && !(r && EASY.has(cat) && (r.best.days === undefined || r.best.days >= minDays));
+            const dim = (focus && cat !== focus && !(focus === 'own' && cat === 'residence')) || tooShort;
             return (
               <path
                 key={i}

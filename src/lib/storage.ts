@@ -1,22 +1,25 @@
 import { useEffect, useState } from 'react';
 import type { Profile } from './types';
 
-const KEY = 'visa-map-profile-v1';
-const EMPTY: Profile = { passports: [], docs: [] };
-
-/** The profile is kept only in this browser (localStorage). It is never sent anywhere. */
-export function useProfile(): [Profile, (p: Profile) => void] {
-  const [profile, setProfile] = useState<Profile>(() => {
+/** State kept only in this browser (localStorage). It is never sent anywhere. */
+export function useLocalState<T>(key: string, initial: T): [T, (v: T) => void] {
+  const [value, setValue] = useState<T>(() => {
     try {
-      const raw = localStorage.getItem(KEY);
-      if (raw) return { ...EMPTY, ...JSON.parse(raw) };
+      const raw = localStorage.getItem(key);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return typeof initial === 'object' && !Array.isArray(initial) ? { ...initial, ...parsed } : parsed;
+      }
     } catch { /* ignore */ }
-    return EMPTY;
+    return initial;
   });
   useEffect(() => {
-    try { localStorage.setItem(KEY, JSON.stringify(profile)); } catch { /* ignore */ }
-  }, [profile]);
-  return [profile, setProfile];
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* ignore */ }
+  }, [key, value]);
+  return [value, setValue];
 }
+
+const EMPTY: Profile = { passports: [], docs: [] };
+export const useProfile = () => useLocalState<Profile>('visa-map-profile-v1', EMPTY);
 
 export const todayIso = () => new Date().toISOString().slice(0, 10);

@@ -5,7 +5,10 @@
       "id": "cn-tr-visa-free-2026",
       "passport": "CN",
       "destination": "TR",
-      "requirement": { "status": "visa-free", "days": 90 },
+      "requirement": {
+        "status": "visa-free",
+        "days": 90
+      },
       "conditions": [
         "Up to 90 days in any 180-day period.",
         "Tourism and transit only. No work, study or long stay."
@@ -13,8 +16,14 @@
       "validFrom": "2026-01-02",
       "confidence": "official",
       "sources": [
-        { "title": "Go Türkiye: visa-free entry for Chinese citizens (from 2 January 2026)", "url": "https://goturkiye.com/visa-free-entry-policy-for-chinese-citizens-traveling-to-turkiye" },
-        { "title": "Türkiye Directorate of Communications", "url": "https://www.iletisim.gov.tr/english/dis_basinda_turkiye/detay/turkiye-announces-visa-exemption-for-chinese-citizens-xinhua" }
+        {
+          "title": "Go Türkiye: visa-free entry for Chinese citizens (from 2 January 2026)",
+          "url": "https://goturkiye.com/visa-free-entry-policy-for-chinese-citizens-traveling-to-turkiye"
+        },
+        {
+          "title": "Türkiye Directorate of Communications",
+          "url": "https://www.iletisim.gov.tr/english/dis_basinda_turkiye/detay/turkiye-announces-visa-exemption-for-chinese-citizens-xinhua"
+        }
       ],
       "lastChecked": "2026-12-04"
     },
@@ -22,7 +31,10 @@
       "id": "cn-ph-visa-free-2026",
       "passport": "CN",
       "destination": "PH",
-      "requirement": { "status": "visa-free", "days": 14 },
+      "requirement": {
+        "status": "visa-free",
+        "days": 14
+      },
       "conditions": [
         "Entry only through Manila (NAIA) or Cebu (Mactan) international airports.",
         "Tourism or business only. Stay cannot be extended.",
@@ -32,8 +44,14 @@
       "reviewBy": "2027-01-05",
       "confidence": "reported",
       "sources": [
-        { "title": "Philstar: visa-free entry for Chinese travelers starts", "url": "https://www.philstar.com/headlines/2026/01/16/2501273/visa-free-entry-chinese-travelers-starts-today" },
-        { "title": "Fragomen: Philippines visa-free entry implemented for Chinese nationals", "url": "https://www.fragomen.com/insights/philippines-visa-free-entry-implemented-for-chinese-nationals.html" }
+        {
+          "title": "Philstar: visa-free entry for Chinese travelers starts",
+          "url": "https://www.philstar.com/headlines/2026/01/16/2501273/visa-free-entry-chinese-travelers-starts-today"
+        },
+        {
+          "title": "Fragomen: Philippines visa-free entry implemented for Chinese nationals",
+          "url": "https://www.fragomen.com/insights/philippines-visa-free-entry-implemented-for-chinese-nationals.html"
+        }
       ],
       "lastChecked": "2026-12-04"
     },
@@ -41,7 +59,10 @@
       "id": "cn-br-visa-free-2026",
       "passport": "CN",
       "destination": "BR",
-      "requirement": { "status": "visa-free", "days": 30 },
+      "requirement": {
+        "status": "visa-free",
+        "days": 30
+      },
       "conditions": [
         "Up to 30 days per year (counted from the first entry). Cannot be extended.",
         "Tourism, business, transit. Not for work or study.",
@@ -51,8 +72,14 @@
       "validUntil": "2026-12-31",
       "confidence": "reported",
       "sources": [
-        { "title": "EY: Brazil announces visa-free entry for nationals of the Chinese mainland", "url": "https://taxnews.ey.com/news/2026-1047-brazil-announces-visa-free-entry-for-nationals-of-the-chinese-mainland" },
-        { "title": "KPMG flash alert 2026-123", "url": "https://kpmg.com/xx/en/our-insights/gms-flash-alert/2026/flash-alert-2026-123.html" }
+        {
+          "title": "EY: Brazil announces visa-free entry for nationals of the Chinese mainland",
+          "url": "https://taxnews.ey.com/news/2026-1047-brazil-announces-visa-free-entry-for-nationals-of-the-chinese-mainland"
+        },
+        {
+          "title": "KPMG flash alert 2026-123",
+          "url": "https://kpmg.com/xx/en/our-insights/gms-flash-alert/2026/flash-alert-2026-123.html"
+        }
       ],
       "lastChecked": "2026-12-04"
     },
@@ -60,7 +87,10 @@
       "id": "cn-ru-visa-free-extended",
       "passport": "CN",
       "destination": "RU",
-      "requirement": { "status": "visa-free", "days": 30 },
+      "requirement": {
+        "status": "visa-free",
+        "days": 30
+      },
       "conditions": [
         "Up to 30 days. Not for work, study or residence.",
         "Program extended in July 2026 to the end of 2027."
@@ -68,7 +98,29 @@
       "validUntil": "2027-12-31",
       "confidence": "reported",
       "sources": [
-        { "title": "The Moscow Times: Russia extends visa-free travel for Chinese tourists (20 July 2026)", "url": "https://www.themoscowtimes.com/2026/07/20/russia-extends-visa-free-travel-for-chinese-tourists-a93290" }
+        {
+          "title": "The Moscow Times: Russia extends visa-free travel for Chinese tourists (20 July 2026)",
+          "url": "https://www.themoscowtimes.com/2026/07/20/russia-extends-visa-free-travel-for-chinese-tourists-a93290"
+        }
+      ],
+      "lastChecked": "2026-12-04"
+    },
+    {
+      "id": "cn-vg-visa-free",
+      "passport": "CN",
+      "destination": "VG",
+      "requirement": {
+        "status": "visa-free"
+      },
+      "conditions": [
+        "The British Virgin Islands exempted PRC nationals from the visa requirement (announced June 2018). The dataset does not cover this territory."
+      ],
+      "confidence": "official",
+      "sources": [
+        {
+          "title": "Government of the Virgin Islands: visa exemption expected to boost economic pillars",
+          "url": "https://bvi.gov.vg/media-centre/visa-exemption-expected-boost-economic-pillars"
+        }
       ],
       "lastChecked": "2026-12-04"
     }

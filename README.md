@@ -6,6 +6,16 @@ are visa-free, visa on arrival, eTA, e-visa or visa required. A special category
 countries that are visa-free **because of a visa or permit you hold** (for example, Mexico with a
 valid US visa).
 
+Tabs:
+- **Map**: coloured world map. Filter by category or by minimum stay length (for example "at least 30 days").
+- **List**: the same result as a searchable list.
+- **Trip**: plan stops with dates. Each stop is checked on its own dates: entry rule, maximum stay,
+  documents that expire during the stay, rules that end, and the Schengen 90/180-day rule.
+  Shows a "to do before you go" list (e-visas, eTAs, visas).
+- **Compare**: compare your situation with another passport, instead of yours or in addition
+  (dual nationality), with or without your visas and permits.
+- **Updates**: rules that end soon, manual corrections, and changes found by the daily data check.
+
 Your data stays in your browser (`localStorage`). Nothing is uploaded.
 
 > ⚠️ Visa rules change often. This app is a planning tool. Always check the official

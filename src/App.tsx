@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { PassportData, Result } from './lib/types';
 import { evaluateAll, statusCounts, categoryOf } from './lib/engine';
 import { RULES } from './lib/rules';
-import { useProfile, todayIso } from './lib/storage';
+import { useProfile, useLocalState, todayIso } from './lib/storage';
 import { expandRegions } from './lib/engine';
 import { ProfilePanel } from './components/ProfilePanel';
 import { WorldMap } from './components/WorldMap';
@@ -10,6 +10,9 @@ import { Legend } from './components/Legend';
 import { CountryDetails } from './components/CountryDetails';
 import { ListView } from './components/ListView';
 import { ChangesView } from './components/ChangesView';
+import { TripView } from './components/TripView';
+import { CompareView, type CompareSettings } from './components/CompareView';
+import type { Stop } from './lib/trip';
 import type { Category } from './lib/status';
 
 export interface Meta {
@@ -18,7 +21,8 @@ export interface Meta {
   passports: string[];
 }
 
-type Tab = 'map' | 'list' | 'changes';
+type Tab = 'map' | 'list' | 'trip' | 'compare' | 'changes';
+const TAB_LABEL: Record<Tab, string> = { map: 'Map', list: 'List', trip: 'Trip', compare: 'Compare', changes: 'Updates' };
 
 export default function App() {
   const [profile, setProfile] = useProfile();
@@ -29,6 +33,9 @@ export default function App() {
   const [focus, setFocus] = useState<Category | null>(null);
   const [tab, setTab] = useState<Tab>('map');
   const [mapCountries, setMapCountries] = useState<string[]>([]);
+  const [minDays, setMinDays] = useState(0);
+  const [stops, setStops] = useLocalState<Stop[]>('visa-map-trip-v1', []);
+  const [compare, setCompare] = useLocalState<CompareSettings>('visa-map-compare-v1', { passport: '', mode: 'instead', keepDocs: true });
   const today = todayIso();
 
   useEffect(() => {
@@ -36,12 +43,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const missing = profile.passports.filter((p) => !data[p]);
+    const needed = [...profile.passports, ...(compare.passport ? [compare.passport] : [])];
+    const missing = needed.filter((p) => !data[p]);
     if (!missing.length) return;
     Promise.all(missing.map((p) => fetch(`./data/passports/${p}.json`).then((r) => r.json())))
       .then((files) => setData((old) => ({ ...old, ...Object.fromEntries(files.map((f) => [f.passport, f.d])) })))
       .catch(() => setError('Could not load data for one of your passports.'));
-  }, [profile.passports, data]);
+  }, [profile.passports, compare.passport, data]);
 
   const destinations = useMemo(() => {
     const set = new Set<string>(mapCountries);
@@ -75,9 +83,9 @@ export default function App() {
           <h1>Visa Map</h1>
         </div>
         <nav className="tabs" role="tablist">
-          {(['map', 'list', 'changes'] as Tab[]).map((t) => (
+          {(Object.keys(TAB_LABEL) as Tab[]).map((t) => (
             <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>
-              {t === 'map' ? 'Map' : t === 'list' ? 'List' : 'Updates'}
+              {TAB_LABEL[t]}
             </button>
           ))}
         </nav>
@@ -94,11 +102,18 @@ export default function App() {
 
           {tab === 'map' && (
             <>
-              <Legend counts={counts} focus={focus} onFocus={setFocus} enabled={ready} />
-              <WorldMap results={results} focus={focus} selected={selected} onSelect={setSelected} onCountries={setMapCountries} />
+              <Legend counts={counts} focus={focus} onFocus={setFocus} enabled={ready} minDays={minDays} onMinDays={setMinDays} />
+              <WorldMap results={results} focus={focus} minDays={minDays} selected={selected} onSelect={setSelected} onCountries={setMapCountries} />
             </>
           )}
           {tab === 'list' && <ListView results={results} onSelect={setSelected} enabled={ready} />}
+          {tab === 'trip' && (
+            <TripView stops={stops} onChange={setStops} profile={profile} data={data} countries={destinations} today={today} onSelect={setSelected} enabled={ready} />
+          )}
+          {tab === 'compare' && (
+            <CompareView settings={compare} onChange={setCompare} profile={profile} results={results} data={data} destinations={destinations}
+              passports={meta?.passports ?? []} today={today} onSelect={setSelected} enabled={ready} />
+          )}
           {tab === 'changes' && <ChangesView profile={profile} today={today} onSelect={setSelected} />}
 
           <footer className="footnote">
