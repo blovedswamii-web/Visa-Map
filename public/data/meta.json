@@ -3,10 +3,10 @@
     "name": "Passport Index Data (imorte/passport-index-data)",
     "url": "https://github.com/imorte/passport-index-data",
     "license": "MIT",
-    "updated": "17 February 2026"
+    "updated": "23 December 2026"
   },
-  "dataHash": "1641292932a0a8d1",
-  "syncedAt": "2026-12-04",
+  "dataHash": "e51110afedbb5b85",
+  "syncedAt": "2026-12-24",
   "passports": [
     "AD",
     "AE",
